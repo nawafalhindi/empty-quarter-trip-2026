@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empty Quarter trip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Theme variables and safe-area layout defaults */
+:root{
+  --dusk:#171c3a;
+  --bg:#e8dfcd;
+  --card:#f6f0e3;
+  --ink:#1d2038;
+  --muted:#5a5762;
+  --line:#cfc4ac;
+  --amber:#a8520c;
+  --amber-soft:#f0d9b8;
+  --teal:#0d6a75;
+  --teal-soft:#c6e2e0;
+  --danger:#9d3426;
+  --danger-soft:#efcfc6;
+  --focus:#0d6a75;
+  --sand-text:#f6ead2;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12162a;
+    --card:#1b2040;
+    --ink:#efe4cf;
+    --muted:#a9a5b8;
+    --line:#2f3559;
+    --amber:#f0a45a;
+    --amber-soft:#3a2d33;
+    --teal:#6cc3cc;
+    --teal-soft:#1c3a47;
+    --danger:#ef8a76;
+    --danger-soft:#3d2530;
+    --focus:#6cc3cc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12162a;--card:#1b2040;--ink:#efe4cf;--muted:#a9a5b8;--line:#2f3559;
+  --amber:#f0a45a;--amber-soft:#3a2d33;--teal:#6cc3cc;--teal-soft:#1c3a47;
+  --danger:#ef8a76;--danger-soft:#3d2530;--focus:#6cc3cc;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--dusk)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:1rem;line-height:1.75;-webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dusk);z-index:10}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:600;line-height:1.35;margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:var(--sand-text);overflow:hidden;
+  background:linear-gradient(180deg,#141937 0%,#2c2956 38%,#7a3f5c 68%,#d9783f 100%);
+  padding:56px 0 150px;
+}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:700;letter-spacing:0;text-wrap:balance;max-width:11em}
+.hero .lead{margin:.7rem 0 0;font-size:1.2rem;color:#f3d9ad}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:30px 0 0;padding:0;list-style:none;max-width:580px}
+.facts li{
+  background:rgba(14,17,40,.55);border:1px solid rgba(246,234,210,.24);border-radius:12px;
+  padding:10px 14px;backdrop-filter:blur(3px);display:flex;flex-direction:column;justify-content:space-between
+}
+.facts b{display:block;font-family:"Reem Kufi",sans-serif;font-size:1.25rem;font-weight:600;line-height:1.4}
+.facts span{font-size:.85rem;color:#e6cfa6}
+.facts .fact-coord{font-size:.78rem;color:#f6ead2;opacity:.92;margin-top:3px;font-variant-numeric:tabular-nums}
+.facts a.fact-link{
+  display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding-top:5px;
+  border-top:1px solid rgba(246,234,210,.16);font-size:.82rem;font-weight:600;
+  color:#f7c97e;text-decoration:none
+}
+.facts a.fact-link:hover{text-decoration:underline;color:#fff}
+.dunes{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;display:block;z-index:1}
+
+/* ---------- nav ---------- */
+.tabs{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dusk);
+  border-bottom:1px solid rgba(246,234,210,.15);
+}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto;color:var(--sand-text);text-decoration:none;font-weight:500;font-size:.95rem;
+  padding:6px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap
+}
+.tabs a:hover{border-color:rgba(246,234,210,.4)}
+
+/* ---------- sections ---------- */
+section{padding:44px 0 8px}
+section>.wrap>h2{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:46em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+
+/* meeting */
+.meet{margin-top:26px;border-inline-start:6px solid var(--amber);border-radius:14px}
+.meet h2{font-size:1.5rem;margin-bottom:8px}
+.meet ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.meet li{display:flex;gap:10px;align-items:flex-start}
+.meet li::before{content:"";flex:0 0 9px;height:9px;border-radius:50%;background:var(--amber);margin-top:.7em}
+.note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;cursor:pointer;
+  background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:9px 16px;text-decoration:none
+}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{font-size:.88rem;padding:6px 13px;border-radius:9px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* route */
+.route{list-style:none;margin:0;padding:0}
+.stop{position:relative;display:flex;gap:16px;padding-bottom:22px}
+.stop::before{
+  content:"";position:absolute;inset-block:2.5rem -2px;inset-inline-start:calc(1.3rem - 1px);
+  border-inline-start:2px dashed var(--line)
+}
+.stop:last-child::before{display:none}
+.node{
+  flex:0 0 2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;
+  font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:1.05rem;
+  background:var(--ink);color:var(--bg);position:relative;z-index:1
+}
+.node.water{background:var(--teal);color:#fff}
+.node.fuel{background:var(--amber);color:#fff}
+.node.extra{background:var(--card);color:var(--ink);border:2px dashed var(--muted)}
+.node.edge{background:var(--dusk);color:var(--sand-text);font-size:.9rem}
+:root[data-theme="dark"] .node.water,:root[data-theme="dark"] .node.fuel{color:#12162a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.water,:root:not([data-theme="light"]) .node.fuel{color:#12162a}}
+.stop .body{flex:1;min-width:0;padding-top:.15rem}
+.stop h3{font-size:1.2rem}
+.stop p{margin:2px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:.8rem;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.tag.water{background:var(--teal-soft);color:var(--teal)}
+.tag.fuel{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--danger-soft);color:var(--danger)}
+
+.mapcard{margin-bottom:24px;padding:12px}
+#map svg{
+  display:block;width:100%;height:auto;max-height:560px;border-radius:10px;
+  background:#c98d4b;border:1px solid rgba(110,64,22,.35)
+}
+#map .pend{padding:30px 14px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:10px}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.legend a{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:.92rem;padding:4px 6px;border-radius:8px}
+.legend a:hover{background:var(--bg)}
+.legend .sw{border:1.5px solid #f6ead2;flex:0 0 1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Reem Kufi",sans-serif;font-size:.8rem;font-weight:600}
+.pin{cursor:pointer}
+.pin circle{stroke:#f6ead2;stroke-width:2.2}
+.pin text.num{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:11px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin text.lab{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.pin:hover circle,.pin:focus circle{stroke:#fff3d1;stroke-width:3.2}
+.stop .coord{font-size:.85rem;color:var(--muted);margin-top:4px}
+.stop .coord a{font-weight:600}
+.map-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.map-footer .note{margin:0;flex:1 1 260px}
+
+/* members */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input[type=search]{
+  flex:1 1 220px;font:inherit;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink)
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font:inherit;font-size:.9rem;cursor:pointer;padding:5px 13px;border-radius:999px;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink)
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meter{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+.people{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:720px){.people{grid-template-columns:1fr 1fr}}
+.person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.person .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.person.lead{border-inline-start:6px solid var(--amber)}
+.person h3{font-size:1.15rem}
+.person .aka{font-size:.88rem;color:var(--muted);margin-top:1px}
+.contact{display:flex;gap:6px;flex:0 0 auto}
+.ico{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  border:1.5px solid var(--line);color:var(--ink);background:transparent
+}
+.ico:hover{border-color:var(--ink)}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phone{font-variant-numeric:tabular-nums;font-size:.98rem}
+.spec{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.93rem}
+.spec span b{font-weight:600}
+.spec .k{color:var(--muted)}
+.pill{display:inline-block;font-size:.82rem;font-weight:600;padding:0 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+.pill.empty{background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}
+.credit{font-size:.82rem;font-weight:600;color:var(--teal)}
+.empty-state{padding:26px;text-align:center;color:var(--muted)}
+.support{margin-top:18px;display:grid;gap:4px}
+.support h3{font-size:1.15rem}
+
+/* instructions */
+.rules{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:820px){.rules{grid-template-columns:1fr 1fr}}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;border-top:5px solid var(--ink)}
+.rule.fuel{border-top-color:var(--amber)}
+.rule.water{border-top-color:var(--teal)}
+.rule.warn{border-top-color:var(--danger)}
+.rule h3{font-size:1.25rem;margin-bottom:8px}
+.rule ul{margin:0;padding:0 1.15rem 0 0;display:grid;gap:7px}
+.rule li::marker{color:var(--muted)}
+.rule.wide{grid-column:1/-1}
+.from{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+
+/* satellite */
+table{width:100%;border-collapse:collapse}
+.sat th,.sat td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sat th{font-weight:600;color:var(--muted);font-size:.9rem}
+.sat td a{font-variant-numeric:tabular-nums}
+.sat .lbl{font-size:.82rem;color:var(--muted);margin-inline-end:6px}
+
+/* gpx */
+.gpx{display:grid;gap:12px}
+.gpx .file{font-size:.92rem;color:var(--muted)}
+.steps{margin:0;padding:0 1.2rem 0 0;display:grid;gap:4px}
+details.raw{margin-top:6px}
+details.raw summary{cursor:pointer;color:var(--teal);font-weight:600}
+textarea.rawbox{width:100%;min-height:150px;direction:ltr;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+footer{margin-top:44px;padding:22px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.toast{
+  position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:30;margin:0 auto;max-width:420px;
+  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;text-align:center;font-weight:500;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s
+}
+.toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Hero header with desert twilight gradient, stars, sun, and layered dune silhouettes -->
+<header class="hero">
+  <svg class="sky" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#f6ead2">
+      <circle cx="90" cy="60" r="1.6" opacity=".8"/><circle cx="210" cy="120" r="1.2" opacity=".6"/>
+      <circle cx="330" cy="48" r="1.8" opacity=".85"/><circle cx="470" cy="104" r="1.3" opacity=".6"/>
+      <circle cx="560" cy="40" r="1.6" opacity=".8"/><circle cx="690" cy="96" r="1.4" opacity=".7"/>
+      <circle cx="760" cy="30" r="1.2" opacity=".6"/><circle cx="150" cy="200" r="1.1" opacity=".5"/>
+      <circle cx="620" cy="190" r="1.1" opacity=".5"/><circle cx="40" cy="150" r="1.3" opacity=".6"/>
+    </g>
+    <circle cx="610" cy="430" r="62" fill="#f7c97e" opacity=".95"/>
+    <circle cx="610" cy="430" r="96" fill="#f7c97e" opacity=".14"/>
+  </svg>
+  <div class="wrap">
+    <h1>رحلة الربع الخالي الأولى</h1>
+    <p class="lead">بقيادة الكابتن ناصر الوهبي</p>
+    <ul class="facts">
+      <li>
+        <div>
+          <b>هجرة حرض</b>
+          <span>نقطة الانطلاق</span>
+          <div class="fact-coord">بانتظار الإحداثي</div>
+        </div>
+        <a class="fact-link" href="https://maps.app.goo.gl/vZeZVrP26Tj8DevY7?g_st=ic" target="_blank" rel="noopener">موقع المحطة على الخريطة ↗</a>
+      </li>
+      <li>
+        <div>
+          <b>محطة شبيطة</b>
+          <span>نقطة الخروج</span>
+          <div class="fact-coord"><bdi class="ltr">22.68036, 53.27372</bdi></div>
+        </div>
+        <a class="fact-link" href="https://www.google.com/maps/search/?api=1&query=22.6803613%2C53.2737213" target="_blank" rel="noopener">فتح في خرائط قوقل ↗</a>
+      </li>
+      <li><b>12 موقعاً</b><span>على المسار المعتمد</span></li>
+      <li><b>22 مشاركاً</b><span>غير القيادة وفريق الدعم</span></li>
+    </ul>
+  </div>
+  <svg class="dunes" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C90 20 170 40 260 62 C350 84 430 30 540 38 C650 46 720 70 800 52 L800 150 L0 150Z" fill="#8c3b3a"/>
+    <path d="M0 98 C100 64 190 84 290 96 C390 108 480 66 590 76 C690 86 750 100 800 90 L800 150 L0 150Z" fill="#5d2a40"/>
+    <path d="M0 126 C120 104 220 118 330 124 C450 130 540 106 650 112 C730 116 770 124 800 120 L800 150 L0 150Z" fill="#171c3a"/>
+  </svg>
+</header>
+
+<!-- Sticky section navigation bar -->
+<nav class="tabs" aria-label="أقسام الصفحة">
+  <div class="wrap">
+    <a href="#meet">التجمع</a>
+    <a href="#route">المسار</a>
+    <a href="#people">المشاركون</a>
+    <a href="#rules">تعليمات الكابتن</a>
+    <a href="#sat">الأقمار الصناعية</a>
+    <a href="#gpx">ملف المواقع</a>
+    <a href="#photos">الصور</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <!-- Meeting and departure card -->
+  <div class="card meet" id="meet">
+    <h2>التجمع والانطلاق</h2>
+    <ul>
+      <li>التجمع صباح الاثنين في محطة الوقود المعتمدة بهجرة حرض، وهي المحطة التي تسمح بتعبئة الجراكل.</li>
+      <li>الفطور الجماعي في هجرة حرض الساعة 9 صباحاً، ثم ننطلق بإذن الله.</li>
+    </ul>
+    <p class="note">أُعلن في 26 نوفمبر أن الانطلاق الساعة 8 صباحاً. الفطور في الساعة 9 هو آخر تحديث من الكابتن (29 نوفمبر).</p>
+    <div class="row">
+      <a class="btn" href="https://maps.app.goo.gl/vZeZVrP26Tj8DevY7?g_st=ic" target="_blank" rel="noopener">موقع المحطة على الخريطة</a>
+    </div>
+  </div>
+</div>
+
+<!-- Route map and ordered stops list -->
+<section id="route">
+  <div class="wrap">
+    <h2>مسار الرحلة</h2>
+    <p class="sub">المسار المعتمد من الكابتن، من هجرة حرض إلى محطة شبيطة. الإحداثيات في <a href="#gpx">ملف المواقع</a>؛ اعتمدوها كما هي ولا تعتمدوا ما يحسبه التطبيق.</p>
+    <div class="card mapcard">
+      <div id="map" role="group" aria-label="خريطة مواقع الرحلة"></div>
+      <div class="map-footer">
+        <p class="note" id="map-note"></p>
+        <a class="btn alt sm" href="https://www.google.com/maps/@21.65,51.85,6z/data=!3m1!1e3" target="_blank" rel="noopener">فتح المنطقة في خرائط قوقل ستلايت ↗</a>
+      </div>
+    </div>
+    <ol class="route">
+      <li class="stop"><div class="node edge">بداية</div><div class="body"><h3>هجرة حرض</h3><p>نقطة التجمع والفطور الجماعي وتعبئة الجراكل.</p><div class="tags"><span class="tag fuel">وقود</span></div></div></li>
+      <li class="stop" data-poi="mafraq"><div class="node">1</div><div class="body"><h3>المفرق جنوب هجرة حرض</h3><p>مفرق الطريق بعد هجرة حرض جنوباً.</p></div></li>
+      <li class="stop" data-poi="asphalt"><div class="node">2</div><div class="body"><h3>آخر نقطة بالأسفلت</h3></div></li>
+      <li class="stop" data-poi="shalfa"><div class="node water">3</div><div class="body"><h3>بئر الشلفا</h3><p>أعذب مورد مياه في الربع الخالي.</p><div class="tags"><span class="tag water">ماء عذب</span></div></div></li>
+      <li class="stop" data-poi="makhinza"><div class="node">4</div><div class="body"><h3>قلمة مخينزه</h3><p>بئر كبيرتية فوارة حارة.</p><div class="tags"><span class="tag water">بئر حارة</span></div></div></li>
+      <li class="stop" data-poi="meteor"><div class="node">5</div><div class="body"><h3>موقع مضرب النيزك</h3></div></li>
+      <li class="stop" data-poi="plane"><div class="node fuel">6</div><div class="body"><h3>حطام طائرة أرامكو</h3><p>التعبئة الأولى للوقود. المسافة إليها من نقطة الانطلاق نحو 400 كم.</p><div class="tags"><span class="tag fuel">تعبئة وقود 1</span></div></div></li>
+      <li class="stop" data-poi="bayd"><div class="node water">7</div><div class="body"><h3>قلمة بيض اللحى</h3><p>بئر كبيرتية فوارة حارة.</p><div class="tags"><span class="tag water">بئر حارة</span></div></div></li>
+      <li class="stop" data-poi="dhalabutn"><div class="node">8</div><div class="body"><h3>هجرة ذعلبوتن</h3><p>زيارة. الإنترنت فيها ضعيف لكنه متاح.</p><div class="tags"><span class="tag">اتصال</span><span class="tag warn">الوقود غير مضمون هذا العام</span></div></div></li>
+      <li class="stop" data-poi="khafsa"><div class="node water">9</div><div class="body"><h3>خفسة ابن خصوان</h3><p>معلم جيولوجي، دحل فيه ماء.</p><div class="tags"><span class="tag water">ماء</span></div></div></li>
+      <li class="stop" data-poi="umhaish"><div class="node fuel">10</div><div class="body"><h3>بحيرة أم الحيش</h3><p>التعبئة الثانية للوقود.</p><div class="tags"><span class="tag fuel">تعبئة وقود 2</span></div></div></li>
+      <li class="stop" data-poi="sulphur"><div class="node">11</div><div class="body"><h3>العين الكبريتية</h3><p>موقع أضافه الكابتن بعد إعلان المسار. إحداثيته غير موجودة في ملف المواقع، وننتظرها من الكابتن.</p></div></li>
+      <li class="stop" data-poi="dune"><div class="node">12</div><div class="body"><h3>ثاني أعلى كثيب رملي بالجزيرة العربية</h3></div></li>
+      <li class="stop" data-poi="shubaytah"><div class="node edge">نهاية</div><div class="body"><h3>الخروج من محطة شبيطة</h3></div></li>
+    </ol>
+    <p class="note">اتجاه المسار ثابت: من حرض إلى شبيطة. عكسه والسيارات محملة يعرقل السير، كما أوضح الكابتن.</p>
+  </div>
+</section>
+
+<!-- Participants directory with search and lug-nut filters -->
+<section id="people">
+  <div class="wrap">
+    <h2>المشاركون</h2>
+    <p class="sub">الأسماء وأرقام الجوال ومقاسات الكفرات وعدد الصواميل. اللي ما سجّل بياناته يرسلها في القروب: نوع السيارة وموديلها، مقاس الكفر، وعدد الصواميل.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="ابحث بالاسم أو السيارة" aria-label="بحث في المشاركين">
+      <div class="chips" id="chips" role="group" aria-label="تصفية حسب عدد الصواميل">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-f="5" aria-pressed="false">5 صواميل</button>
+        <button class="chip" type="button" data-f="6" aria-pressed="false">6 صواميل</button>
+        <button class="chip" type="button" data-f="8" aria-pressed="false">8 صواميل</button>
+        <button class="chip" type="button" data-f="none" aria-pressed="false">بدون بيانات</button>
+      </div>
+    </div>
+    <p class="meter" id="meter"></p>
+    <ul class="people" id="people-list"></ul>
+    <p class="empty-state" id="empty" hidden>لا توجد نتائج مطابقة.</p>
+
+    <div class="card support">
+      <h3>فريق الدعم</h3>
+      <div style="color:var(--muted)">خالد غرامه وعلي، يساعدان الكابتن في أي استفسار. التواصل معهما عبر القروب.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Captain instructions grouped by category -->
+<section id="rules">
+  <div class="wrap">
+    <h2>تعليمات الكابتن ناصر الوهبي</h2>
+    <p class="from">مأخوذة من رسائل الكابتن في القروب، ومرتبة حسب الموضوع.</p>
+    <div class="rules">
+
+      <article class="rule fuel">
+        <h3>الوقود</h3>
+        <ul>
+          <li>هجرة حرض هي المكان الوحيد الذي تسمح محطاته بتعبئة الجراكل. التعبئة من المحطة المعتمدة (موقعها في قسم التجمع).</li>
+          <li>الجركل المناسب سعة 60 لتراً: متين ومحكم الإغلاق ويمنع التسرب بإذن الله. وله مفتاح مخصص.</li>
+          <li>لنقل الوقود من الجراكل: مضخة كهربائية بين 150 و300 ريال، أو يدوية بين 10 و100 ريال. ومحلات السباكة فيها فكرة رخيصة للمضخة اليدوية.</li>
+          <li>لا بد من احتياط بين 60 و100 لتر، لأن المسافة إلى أول تعبئة نحو 400 كم.</li>
+          <li>مثال من الكابتن: شاص ديزل خزانه 180 لتراً يمشي 1300 كم على الأسفلت، والمتوقع في الرمال بين 400 و450 كم.</li>
+          <li>خدمة سيارة نقل الوقود تحتاج ترتيباً ودفعاً مسبقاً. حصة كل سيارة 200 لتر وخزانات السيارات أقل من ذلك، فيبقى وقود زائد يحتاج جراكل احتياط.</li>
+          <li>التعبئة الأولى عند حطام الطائرة، والثانية عند أم الحيش. وقود ذعلبوتن غير مضمون هذا العام.</li>
+          <li>من يحتاج استشارة في ترتيب الجراكل وتثبيتها يتواصل مع الكابتن.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>الإطارات والإسبير</h3>
+        <ul>
+          <li>تأكد من صلاحية الكفرات.</li>
+          <li>لا تكن فيها ضربات قوية، خاصة في الجنب. مع التنسيم (تنفيس الهواء) والحمولة تزيد الضربات وتتحول إلى فتحة وبنشر.</li>
+          <li>لا يكن الكفر معرضاً للشمس، لأنه مع التنسيم والحمولة يتشقق.</li>
+          <li>يفضل أن يكون معك إسبير ثانٍ.</li>
+          <li>أصحاب المقاسات النادرة عليهم الحرص على الكفرات والإسبير، فقد لا يركب عليهم كفر سيارة أخرى. لذلك طُلب نوع السيارة والمقاس وعدد الصواميل.</li>
+          <li>عدة تغيير الكفرات متوفرة لكنها يدوية وبدائية. إن كانت جنوط سيارتك ألمنيوم ويهمك شكلها من الخدوش والضربات، فالأفضل إسبير بجنطه.</li>
+          <li>أبعاد المسامير والفلنجات تختلف بين السيارات حتى مع نفس عدد الصواميل. موقع <a href="https://www.wheel-size.com/" target="_blank" rel="noopener">wheel-size.com</a> يبين أبعاد السيارة إن لم تكن معدلة.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>السيارة وقطع الغيار</h3>
+        <ul>
+          <li>القطع المطلوبة هي الاستهلاكية التي تتغير كل سنة، مثل فلتر البنزين وسير المكينة.</li>
+          <li>إذا كانت السيارة مفحوصة ومجهزة فلا تكلف نفسك بشراء قطع غيار لا حاجة لها.</li>
+          <li>عدة ميكانيكية بسيطة للطوارئ فقط.</li>
+          <li>الأغراض المطلوبة في السيارة مذكورة في شروط الرحلة المرسلة سابقاً. وقد تُضاف عزبة صغيرة خاصة بك للطوارئ.</li>
+        </ul>
+      </article>
+
+      <article class="rule water">
+        <h3>الماء والمعيشة</h3>
+        <ul>
+          <li>ماء الشرب الخاص بك لا بد أن يكون معك.</li>
+          <li>يفضل جركل 25 لتراً فارغاً لتعبئة الماء المالح من الآبار للوضوء والغسيل، حتى لا يختلط الماء الحلو بالمالح.</li>
+          <li>الحطب وكراتين الماء على الكابتن، وتوزع على السيارات.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>الملاحة والاتصال</h3>
+        <ul>
+          <li>تطبيق OsmAnd يغني عن جهاز الملاحة، وهو الأفضل المتوفر في السوق بحسب الكابتن، مع أنه لا يستخدمه بنفسه.</li>
+          <li>الفرق الذي يظهر في بعض الإحداثيات داخل OsmAnd (مثل قلمة مخينزه) خطأ من التطبيق. اعتمدوا الإحداثيات المرسلة.</li>
+          <li>الشبكة تأتينا في هجرة ذعلبوتن وإنترنتها ضعيف.</li>
+          <li>من معه جوال ثريا يرسل رقمه في القروب ليعرفه الجميع (القائمة في قسم الأقمار الصناعية).</li>
+        </ul>
+      </article>
+
+      <article class="rule warn">
+        <h3>الأعلام والسلامة</h3>
+        <ul>
+          <li>يفضل وضع علم على السيارة، حتى لو لم تكن فيها قاعدة له، إن أمكن تثبيته.</li>
+          <li>احرص على ترك مسافة آمنة بينك وبين الآخرين، ونبّه من خلفك عند التوقف المفاجئ.</li>
+          <li>يُنصح بعلم غير تجاري. أبو ريان شارك موقع <a href="https://maps.app.goo.gl/1yRHZE956EffMJ6Q6" target="_blank" rel="noopener">محل في الرمال</a> بسعر مناسب، والكابتن اقترح طلب عدد أكبر للحصول على خصم.</li>
+        </ul>
+      </article>
+
+      <article class="rule warn wide">
+        <h3>الجو وأمور عامة</h3>
+        <ul>
+          <li>الجو بارد ويستدعي ملابس شتوية، لكنه ليس كبرد الشمال والوسطى.</li>
+          <li>الأمطار بأمر الله، وليس من المعتاد سقوطها في هذا الوقت.</li>
+          <li>في طريق العودة نحو 400 كم على الردميات.</li>
+          <li><strong>الصيد ممنوع.</strong></li>
+          <li>سيرتب الكابتن توصيات عامة وفرعية إضافية ويرسلها للمجموعة. سنضيفها هنا فور وصولها.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Community member advice -->
+<section id="tips">
+  <div class="wrap">
+    <h2>من خبرة الأعضاء</h2>
+    <p class="sub">نصائح شاركها أعضاء المجموعة في القروب. هي اجتهادات وليست تعليمات رسمية.</p>
+    <div class="card">
+      <ul style="margin:0;padding:0 1.15rem 0 0;display:grid;gap:7px">
+        <li>OsmAnd ثقيل ويستهلك البطارية ويحتاج جهازاً بمواصفات جيدة، خاصة مع خرائط الستلايت. أضف الخرائط التي تحتاجها فقط، وجرّبه قبل الرحلة بوقت كافٍ.</li>
+        <li>لا يوجد طريق مرسوم في الربع الخالي، فالمسافة الحقيقية لا تظهر. اضبط الملاحة على «مباشرة إلى النقطة» لتعرف المسافة المستقيمة.</li>
+        <li>يمكن تغيير صيغة الإحداثيات من إعدادات OsmAnd لتطابق صيغة Garmin.</li>
+        <li>لا يُنصح بأي صيانة أو تعديل كبير قبل الرحلة إلا إذا جُرّب بوقت كافٍ.</li>
+        <li>حل التثبيت الذي شاركه أحد الأعضاء (صورته في القروب) من أفضل الحلول للجراكل والأغراض الكبيرة. ومن يضعها داخل الغمارة فليغلفها بجراب PVC أو أكياس ثقيلة.</li>
+        <li>الإسبير الثاني لا يشترط أن يكون جديداً، يكفي جنط مستعمل نظيف من الفئة العادية. ومفتاح السيارة الاحتياطي يفضل أن يكون في سيارة أخرى.</li>
+        <li>يُستحسن أن يكون معك إبر ورقع إصلاح احتياطية، وطفاية حريق، مع التأكد من الاستبنة والعفريتة (الرافعة).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Satellite numbers directory -->
+<section id="sat">
+  <div class="wrap">
+    <h2>أرقام الأقمار الصناعية</h2>
+    <p class="sub">أرقام الثريا والإنمارسات للتواصل وقت الحاجة. القائمة ما زالت تكتمل: من لم يرسل رقمه يرسله في القروب.</p>
+    <div class="card">
+      <table class="sat">
+        <thead><tr><th>الاسم</th><th>الرقم</th></tr></thead>
+        <tbody id="sat-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Shared photo album -->
+<section id="photos">
+  <div class="wrap">
+    <h2>صور الرحلة</h2>
+    <p class="sub">ألبوم مشترك على قوقل فوتو. افتحه وأضف صورك ومقاطعك لتجتمع لقطات الرحلة كلها في مكان واحد.</p>
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <a class="btn" href="https://photos.app.goo.gl/2g8wPtWJt5MUsweA8" target="_blank" rel="noopener">فتح ألبوم الرحلة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GPX waypoints download and copy section -->
+<section id="gpx">
+  <div class="wrap">
+    <h2>ملف المواقع</h2>
+    <p class="sub">يحتوي على مواقع الرحلة الاثني عشر لتسجيلها في جهازك.</p>
+    <div class="card gpx">
+      <div>
+        <strong>Rub_Al_Khali_12_POI_Final_Updated.gpx</strong>
+        <div class="file credit">من إعداد محمد النعيم، بيّض الله وجهه</div>
+      </div>
+      <div class="row" style="margin-top:0">
+        <button class="btn" type="button" id="dl">تنزيل الملف</button>
+        <button class="btn alt" type="button" id="cp">نسخ نص الملف</button>
+      </div>
+      <p class="note" id="gpx-state" style="margin:0"></p>
+      <ol class="steps">
+        <li>نزّل الملف، وفكّ الضغط إن نزل بصيغة zip.</li>
+        <li>افتحه بتطبيق OsmAnd أو أي جهاز ملاحة يدعم GPX، واختر استيراد المواقع.</li>
+        <li>تأكد أن إحداثيات «قلمة مخينزه» مطابقة لما في الملف.</li>
+      </ol>
+      <details class="raw" id="raw" hidden>
+        <summary>إن لم يبدأ التنزيل</summary>
+        <p class="note">انسخ النص أدناه والصقه في ملف نصي، ثم احفظه باسم <span class="ltr">Rub_Al_Khali_12_POI_Final_Updated.gpx</span>.</p>
+        <textarea class="rawbox" id="rawbox" readonly></textarea>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer>
+    جُمعت هذه الصفحة من رسائل قروب الرحلة حتى 30 نوفمبر 2026. إن وجدت خطأً في بياناتك أو أردت تحديثها، أخبر نواف الهندي.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------------- data ---------------- */
+var PEOPLE=[
+ {n:"ناصر الوهبي",k:"أبو عبدالله",p:"966505544222",lead:true},
+ {n:"ضيف الله العتيبي",p:"966535355556",v:"فورد F150",t:"315/70/17",u:6},
+ {n:"سعود العتيبي",k:"مرافق ضيف الله",p:"966532223555"},
+ {n:"ذيب العتيبي",k:"أبو عمر",p:"966542519070",v:"شاص ديزل",tank:180},
+ {n:"هشام الزهيميل",p:"966533388818",v:"نيسان Y61",t:"275/65R17",u:6,tank:145},
+ {n:"إبراهيم اليحيى",p:"966505829914",t:"BFGoodrich 37x12.5/17 (يعادل 315/80/17)",u:6,tank:136},
+ {n:"خالد القحطاني",k:"أبو ريان",p:"966554677667"},
+ {n:"علي العبيد",k:"أبو عبيد",p:"966553282867"},
+ {n:"د. عثمان الدوخي الدوسري",k:"عميد كلية العلوم بجامعة الملك سعود سابقاً",p:"966502500700"},
+ {n:"مساعد بن سعيد بن مبارك",p:"966537880088",t:"245/75R17",u:5},
+ {n:"فيصل الدوسري",k:"أبو عبدالعزيز",p:"966555557713",v:"فورد رينجر",t:"275/70/17",u:6,x:"الإسبير الثاني 255/70/17 على جنط حديد"},
+ {n:"زاهر موسى",k:"أبو موسى",p:"966555111416",v:"جيب رانجلر",t:"BFGoodrich 315/70/17 (يعادل 315/80/17)",u:5,tank:77},
+ {n:"محمد النعيم",p:"966545500022",v:"GMC سييرا 2500HD موديل 2013",t:"شاهين 900",u:8,tank:120,credit:"أعدّ ملف المواقع"},
+ {n:"نواف الهندي",p:"966530424369",v:"GMC سييرا HD",t:"315/70/17",u:8},
+ {n:"عبدالرحمن الخالدي",k:"مرافق نواف الهندي",p:"966535313427"},
+ {n:"سيف السبيعي",k:"أبو محمد",p:"966501600700"},
+ {n:"فراس الحزابي",p:"966545077225"},
+ {n:"خالد غريّب الشمري",k:"م. أبو غريّب",p:"966559021590",v:"سييرا",t:"9.00R17LT",u:6},
+ {n:"فيصل المحيسني",p:"966506432451",v:"باجيرو 3.5",t:"265/60/18",u:6,x:"سيحمل إسبيراً ثانياً"},
+ {n:"حسن الحربي",p:"966543745683"},
+ {n:"سعد القحطاني",p:"966555598803"},
+ {n:"صالح الحربي",k:"الشاعر والراوي",p:"966555094648",t:"265/65/18",u:6},
+ {n:"سلطان العالي",p:"966569566225"}
+];
+var SAT=[
+ {n:"ناصر الوهبي (قائد الرحلة)",nums:[{num:"008821644413311"},{num:"008821677799555"}]},
+ {n:"نواف الهندي",nums:[{num:"008821677751100"}]},
+ {n:"فيصل المحيسني",nums:[{num:"008821677751097"}]},
+ {n:"هشام الزهيميل",nums:[{num:"008821677751780"}]},
+ {n:"ضيف الله العتيبي",nums:[{l:"ثريا",num:"+8821644419986"},{l:"إنمارسات",num:"+870777753569"}]}
+];
+/* The GPX file text goes here once the file is available. Empty = download disabled. */
+var GPX_TEXT="\u003c?xml version='1.0' encoding='utf-8'?>\n\u003cgpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"ChatGPT\">\n  \u003cmetadata>\n    \u003cname>رحلة الربع الخالي - جميع نقاط الاهتمام\u003c/name>\n    \u003cdesc>12 نقطة اهتمام من الصور المرسلة، مع تحديث إحداثيات ذعلبوتن وخفسة ابن خصوان وأم الحيش. بافتراض WGS84. ليست مسار قيادة ميدانياً.\u003c/desc>\n  \u003c/metadata>\n  \u003cwpt lat=\"24.13710000\" lon=\"49.10400000\">\n    \u003cname>01 - مفرق حرض جنوباً\u003c/name>\n    \u003cdesc>مفرق طريق بعد هجرة حرض جنوباً | N 24° 8.226′ E 49° 6.240′\u003c/desc>\n    \u003ctype>مفرق طريق\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"22.78216667\" lon=\"49.34788333\">\n    \u003cname>02 - آخر نقطة بالأسفلت\u003c/name>\n    \u003cdesc>نهاية الطريق المعبد | N 22° 46.930′ E 49° 20.873′\u003c/desc>\n    \u003ctype>نقطة ملاحية\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"21.87913333\" lon=\"49.71350000\">\n    \u003cname>03 - بئر الشلفا\u003c/name>\n    \u003cdesc>مورد مياه عذبة بحسب وصف الرحلة؛ صلاحية الشرب غير متحققة | N 21° 52.748′ E 49° 42.810′\u003c/desc>\n    \u003ctype>بئر\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"21.79580000\" lon=\"50.24680000\">\n    \u003cname>04 - قلمة مخينزة\u003c/name>\n    \u003cdesc>بئر كبريتية فوارة حارة بحسب وصف الرحلة | N 21° 47.748′ E 50° 14.808′\u003c/desc>\n    \u003ctype>بئر\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"21.50360000\" lon=\"50.47178333\">\n    \u003cname>05 - مضرب النيزك\u003c/name>\n    \u003cdesc>موقع مضرب النيزك | N 21° 30.216′ E 50° 28.307′\u003c/desc>\n    \u003ctype>معلم طبيعي\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"20.23441667\" lon=\"51.80408333\">\n    \u003cname>06 - حطام طائرة أرامكو\u003c/name>\n    \u003cdesc>موقع حطام طائرة أرامكو بحسب وصف الرحلة | N 20° 14.065′ E 51° 48.245′\u003c/desc>\n    \u003ctype>معلم تاريخي\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"20.56891667\" lon=\"53.09416667\">\n    \u003cname>07 - قلمة بيض اللحي\u003c/name>\n    \u003cdesc>بئر كبريتية فوارة حارة بحسب وصف الرحلة | N 20° 34.135′ E 53° 5.650′\u003c/desc>\n    \u003ctype>بئر\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"19.70910000\" lon=\"53.96085000\">\n    \u003cname>08 - هجرة ذعلبوتن\u003c/name>\n    \u003cdesc>زيارة هجرة ذعلبوتن | N 19° 42.546′ E 53° 57.651′ | الإحداثيات من الصورة الأخيرة\u003c/desc>\n    \u003ctype>هجرة سكنية\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"20.18476667\" lon=\"54.44586667\">\n    \u003cname>09 - خفسة ابن خصوان\u003c/name>\n    \u003cdesc>معلم جيولوجي؛ دحل فيه ماء بحسب وصف الرحلة. الحذر من الحواف. | N 20° 11.086′ E 54° 26.752′ | الإحداثيات من الصورة الأخيرة\u003c/desc>\n    \u003ctype>معلم جيولوجي - خفسة\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"20.70610000\" lon=\"54.73201667\">\n    \u003cname>10 - بحيرات أم الحيش\u003c/name>\n    \u003cdesc>معلم طبيعي؛ بحيرة أم الحيش | N 20° 42.366′ E 54° 43.921′ | الإحداثيات من الصورة الأخيرة\u003c/desc>\n    \u003ctype>معلم طبيعي - بحيرات\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"20.99166667\" lon=\"53.83163333\">\n    \u003cname>11 - ثاني أعلى كثيب رملي\u003c/name>\n    \u003cdesc>كثيب رملي بحسب وصف الرحلة؛ ترتيب الارتفاع غير متحقق منه. N 20° 59.500′ E 53° 49.898′\u003c/desc>\n    \u003ctype>معلم طبيعي - كثيب رملي\u003c/type>\n  \u003c/wpt>\n  \u003cwpt lat=\"22.6803613\" lon=\"53.2737213\">\n    \u003cname>12 - محطة شبيطة\u003c/name>\n    \u003cdesc>نقطة الخروج من الربع الخالي؛ دبوس بجوار محطة شبيطة على خرائط Google. توفر الوقود ونوعه غير متحقق منه.\u003c/desc>\n    \u003ctype>محطة وقود - نهاية الرحلة\u003c/type>\n  \u003c/wpt>\n\u003c/gpx>";
+var GPX_NAME="Rub_Al_Khali_12_POI_Final_Updated.gpx";
+
+/* ---------------- helpers ---------------- */
+/** Creates a DOM element with optional class name and text content. */
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+/** Formats a Saudi mobile number with spaces for RTL/LTR readability. */
+function fmtPhone(d){return "+"+d.slice(0,3)+" "+d.slice(3,5)+" "+d.slice(5,8)+" "+d.slice(8)}
+/** Displays a temporary status toast message. */
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2600)}
+var SVG_PHONE='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+var SVG_WA='<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>';
+/** Builds an accessible action link icon button for phone or WhatsApp. */
+function icoLink(href,label,svg,ext){var a=el("a","ico");a.href=href;a.setAttribute("aria-label",label);a.innerHTML=svg;if(ext){a.target="_blank";a.rel="noopener"}return a}
+
+/* ---------------- members ---------------- */
+var state={q:"",f:"all"};
+/** Renders a single participant card element. */
+function card(p){
+  var li=el("li","person"+(p.lead?" lead":""));
+  var top=el("div","top");
+  var id=el("div");
+  id.appendChild(el("h3",null,p.n));
+  if(p.k)id.appendChild(el("div","aka",p.k));
+  top.appendChild(id);
+  if(p.p){
+    var c=el("div","contact");
+    c.appendChild(icoLink("tel:+"+p.p,"اتصال بـ "+p.n,SVG_PHONE));
+    c.appendChild(icoLink("https://wa.me/"+p.p,"واتساب "+p.n,SVG_WA,true));
+    top.appendChild(c);
+  }
+  li.appendChild(top);
+  var ph=el("div","phone");
+  if(p.p){var b=document.createElement("bdi");b.className="ltr";b.textContent=fmtPhone(p.p);ph.appendChild(b)}
+  else{ph.appendChild(el("span","pill empty","الرقم غير مسجّل"))}
+  li.appendChild(ph);
+  if(p.lead){var pl=el("div","spec");pl.appendChild(el("span","pill","قائد الرحلة"));li.appendChild(pl);return li}
+  var s=el("div","spec");
+  function add(k,v){var sp=el("span");sp.appendChild(el("span","k",k+": "));var b=el("b");b.textContent=v;if(/[A-Za-z0-9]/.test(v)){b.style.unicodeBidi="plaintext"}sp.appendChild(b);s.appendChild(sp)}
+  if(p.v)add("السيارة",p.v);
+  if(p.t){add("الكفر",p.t)}
+  if(p.u){var sp=el("span");sp.appendChild(el("span","pill",p.u+" صواميل"));s.appendChild(sp)}
+  if(p.tank)add("الخزان",p.tank+" لتر");
+  if(!p.t){var sp2=el("span");sp2.appendChild(el("span","pill empty","مقاس الكفر غير مسجّل"));s.appendChild(sp2)}
+  li.appendChild(s);
+  if(p.x)li.appendChild(el("div","spec",p.x));
+  if(p.credit)li.appendChild(el("div","credit",p.credit));
+  return li;
+}
+/** Evaluates whether a participant matches active search and lug-nut filters. */
+function matches(p){
+  if(state.f==="none"&&(p.t||p.lead))return false;
+  if(state.f!=="all"&&state.f!=="none"&&String(p.u)!==state.f)return false;
+  if(state.q){
+    var hay=[p.n,p.k||"",p.v||"",p.t||""].join(" ").toLowerCase();
+    if(hay.indexOf(state.q)<0)return false;
+  }
+  return true;
+}
+/** Re-renders the filtered participants list. */
+function renderPeople(){
+  var ul=document.getElementById("people-list");ul.textContent="";
+  var shown=0;
+  PEOPLE.forEach(function(p){if(matches(p)){ul.appendChild(card(p));shown++}});
+  document.getElementById("empty").hidden=shown>0;
+}
+/** Initializes participants, satellite table, and GPX controls. */
+(function init(){
+  var crew=PEOPLE.filter(function(p){return !p.lead});var have=crew.filter(function(p){return p.t}).length;
+  document.getElementById("meter").textContent="بيانات الكفرات مسجّلة لـ "+have+" من "+crew.length+" مشاركاً.";
+  document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();renderPeople()});
+  document.getElementById("chips").addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;
+    state.f=b.getAttribute("data-f");
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+    renderPeople();
+  });
+  renderPeople();
+  var tb=document.getElementById("sat-body");
+  SAT.forEach(function(r){
+    var tr=el("tr");tr.appendChild(el("td",null,r.n));
+    var td=el("td");
+    r.nums.forEach(function(x,i){
+      if(i)td.appendChild(document.createElement("br"));
+      if(x.l)td.appendChild(el("span","lbl",x.l));
+      var a=el("a");a.href="tel:"+x.num;a.className="ltr";a.textContent=x.num;td.appendChild(a);
+    });
+    tr.appendChild(td);tb.appendChild(tr);
+  });
+  initGpx();
+})();
+
+/* ---------------- map ---------------- */
+var POIS=[
+ {id:"mafraq",n:"المفرق جنوب حرض",l:"1"},{id:"asphalt",n:"آخر نقطة بالأسفلت",l:"2"},
+ {id:"shalfa",n:"بئر الشلفا",l:"3",t:"water"},{id:"makhinza",n:"قلمة مخينزه",l:"4",t:"water"},
+ {id:"meteor",n:"مضرب النيزك",l:"5"},{id:"plane",n:"حطام الطائرة",l:"6",t:"fuel"},
+ {id:"bayd",n:"قلمة بيض اللحى",l:"7",t:"water"},{id:"dhalabutn",n:"هجرة ذعلبوتن",l:"8"},
+ {id:"khafsa",n:"خفسة ابن خصوان",l:"9",t:"water"},{id:"umhaish",n:"بحيرة أم الحيش",l:"10",t:"fuel"},
+ {id:"sulphur",n:"العين الكبريتية",l:"11"},{id:"dune",n:"ثاني أعلى كثيب",l:"12"},
+ {id:"shubaytah",n:"محطة شبيطة",l:"ش",t:"edge"}
+];
+/* id -> [lat, lon]; filled from the GPX file */
+var COORDS={mafraq:[24.1371,49.104],asphalt:[22.78216667,49.34788333],shalfa:[21.87913333,49.7135],makhinza:[21.7958,50.2468],meteor:[21.5036,50.47178333],plane:[20.23441667,51.80408333],bayd:[20.56891667,53.09416667],dhalabutn:[19.7091,53.96085],khafsa:[20.18476667,54.44586667],umhaish:[20.7061,54.73201667],dune:[20.99166667,53.83163333],shubaytah:[22.6803613,53.2737213]};
+
+/** Builds a Google Maps coordinate search URL. */
+function gmaps(c){return "https://www.google.com/maps/search/?api=1&query="+c[0]+"%2C"+c[1]}
+
+/** Renders the schematic SVG route map over an Empty Quarter desert sand dunes background, legend, and per-stop coordinate links. */
+function initMap(){
+  var box=document.getElementById("map"),note=document.getElementById("map-note");
+  var pts=POIS.filter(function(p){return COORDS[p.id]});
+  if(!pts.length){
+    var d=el("div","pend","تظهر الخريطة هنا بمجرد إضافة إحداثيات المواقع.");box.appendChild(d);return;
+  }
+  var NS="http://www.w3.org/2000/svg",W=360,PAD=26,H=440;
+  var lat0=pts.reduce(function(a,p){return a+COORDS[p.id][0]},0)/pts.length,kx=Math.cos(lat0*Math.PI/180);
+  var xs=pts.map(function(p){return COORDS[p.id][1]*kx}),ys=pts.map(function(p){return -COORDS[p.id][0]});
+  var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+  var sc=(W-2*PAD)/Math.max(maxX-minX,1e-9);
+  H=Math.round((maxY-minY)*sc+2*PAD);
+  var offX=PAD,offY=PAD;
+  function X(p){return offX+(COORDS[p.id][1]*kx-minX)*sc}
+  function Y(p){return offY+(-COORDS[p.id][0]-minY)*sc}
+  var svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);
+
+  /* Desert terrain gradient and layered sand dune shadows / topographic contours */
+  var defs=document.createElementNS(NS,"defs");
+  defs.innerHTML=
+    '<linearGradient id="desert-base" x1="0%" y1="0%" x2="100%" y2="100%">'+
+      '<stop offset="0%" stop-color="#e5be82"/>'+
+      '<stop offset="48%" stop-color="#ce924e"/>'+
+      '<stop offset="100%" stop-color="#b47336"/>'+
+    '</linearGradient>'+
+    '<radialGradient id="desert-glow" cx="35%" cy="28%" r="70%">'+
+      '<stop offset="0%" stop-color="#f6dba8" stop-opacity="0.45"/>'+
+      '<stop offset="100%" stop-color="#9e5e25" stop-opacity="0.22"/>'+
+    '</radialGradient>';
+  svg.appendChild(defs);
+
+  var bg=document.createElementNS(NS,"rect");
+  bg.setAttribute("width",W);bg.setAttribute("height",H);bg.setAttribute("fill","url(#desert-base)");
+  svg.appendChild(bg);
+
+  var glow=document.createElementNS(NS,"rect");
+  glow.setAttribute("width",W);glow.setAttribute("height",H);glow.setAttribute("fill","url(#desert-glow)");
+  svg.appendChild(glow);
+
+  /* Layered dune ridges, slip-faces, and topographic contour lines */
+  var terrain=document.createElementNS(NS,"g");
+  terrain.setAttribute("aria-hidden","true");
+  var sy=(H/340).toFixed(3);
+  terrain.setAttribute("transform","scale(1,"+sy+")");
+  terrain.innerHTML=
+    '<path d="M-10 42 Q75 18 165 48 T370 36 L370 115 L-10 115 Z" fill="#bf7e3c" opacity="0.42"/>'+
+    '<path d="M-10 42 Q75 18 165 48 T370 36" fill="none" stroke="#f5d9a8" stroke-width="1.2" opacity="0.5"/>'+
+    '<path d="M-10 102 Q95 72 195 106 T370 88 L370 185 L-10 185 Z" fill="#a8672b" opacity="0.38"/>'+
+    '<path d="M-10 102 Q95 72 195 106 T370 88" fill="none" stroke="#f7dfb4" stroke-width="1.1" opacity="0.45"/>'+
+    '<path d="M-10 168 Q115 132 225 172 T370 152 L370 250 L-10 250 Z" fill="#9c5a22" opacity="0.36"/>'+
+    '<path d="M-10 168 Q115 132 225 172 T370 152" fill="none" stroke="#f5d7a1" stroke-width="1.2" opacity="0.45"/>'+
+    '<path d="M-10 236 Q85 204 185 240 T370 218 L370 350 L-10 350 Z" fill="#8f4f1b" opacity="0.34"/>'+
+    '<path d="M-10 236 Q85 204 185 240 T370 218" fill="none" stroke="#f2cf94" stroke-width="1.1" opacity="0.42"/>'+
+    '<path d="M22 72 C78 58 135 84 195 66 C255 48 305 74 348 60" fill="none" stroke="#7d4214" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.35"/>'+
+    '<path d="M12 136 C82 118 148 148 216 128 C276 110 318 134 352 122" fill="none" stroke="#7d4214" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.35"/>'+
+    '<path d="M18 202 C92 184 156 214 228 194 C282 178 322 200 354 188" fill="none" stroke="#7d4214" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.35"/>'+
+    '<path d="M10 278 C88 256 164 288 238 266 C292 250 326 272 355 262" fill="none" stroke="#7d4214" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.35"/>';
+  svg.appendChild(terrain);
+
+  /* Compass rose in the top-left corner */
+  var compass=document.createElementNS(NS,"g");
+  compass.setAttribute("transform","translate(34,34)");
+  compass.setAttribute("aria-hidden","true");
+  compass.innerHTML=
+    '<circle cx="0" cy="0" r="17" fill="rgba(23,28,58,0.52)" stroke="#f6ead2" stroke-width="1.1"/>'+
+    '<polygon points="0,-12 3.2,0 0,-2.5 -3.2,0" fill="#f7c97e"/>'+
+    '<polygon points="0,12 3.2,0 0,2.5 -3.2,0" fill="#f6ead2" opacity="0.7"/>'+
+    '<text x="0" y="-19" text-anchor="middle" font-size="8" font-weight="700" fill="#1d2038" stroke="#f6ead2" stroke-width="2" paint-order="stroke">N</text>';
+  svg.appendChild(compass);
+
+  /* Route dashed polyline */
+  var path=pts.filter(function(p){return p.t!=="extra"});
+  var pl=document.createElementNS(NS,"polyline");
+  pl.setAttribute("points",path.map(function(p){return X(p).toFixed(1)+","+Y(p).toFixed(1)}).join(" "));
+  pl.setAttribute("fill","none");pl.setAttribute("stroke","#2b1a0c");pl.setAttribute("stroke-width","2.2");pl.setAttribute("stroke-dasharray","6 4");pl.setAttribute("opacity","0.82");
+  svg.appendChild(pl);
+
+  var col={water:"#0d6a75",fuel:"#a8520c",extra:"#6b6873",edge:"#171c3a"};
+  pts.forEach(function(p){
+    var g=document.createElementNS(NS,"a");g.setAttribute("class","pin");g.setAttribute("href",gmaps(COORDS[p.id]));
+    g.setAttribute("target","_blank");g.setAttribute("rel","noopener");g.setAttribute("aria-label",p.n+"، فتح في خرائط قوقل");
+    var x=X(p),y=Y(p);
+    var c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",11);c.setAttribute("fill",col[p.t]||"#1d2038");
+    var t=document.createElementNS(NS,"text");t.setAttribute("class","num");t.setAttribute("x",x);t.setAttribute("y",y);t.textContent=p.l;
+    g.appendChild(c);g.appendChild(t);svg.appendChild(g);
+  });
+  box.appendChild(svg);
+  var lg=el("ul","legend");
+  pts.forEach(function(p){
+    var li=el("li"),a=el("a");a.href=gmaps(COORDS[p.id]);a.target="_blank";a.rel="noopener";
+    var sw=el("span","sw",p.l);sw.style.background=col[p.t]||"#1d2038";
+    a.appendChild(sw);a.appendChild(document.createTextNode(p.n));li.appendChild(a);lg.appendChild(li);
+  });
+  box.appendChild(lg);
+  note.textContent="رسم تخطيطي للمواقع بحسب إحداثياتها، الشمال للأعلى. الخط المتقطع يربط المواقع بالترتيب وليس مسار القيادة الفعلي. اضغط على أي دبوس أو اسم ليفتح موقعه في خرائط قوقل.";
+  document.querySelectorAll(".stop[data-poi]").forEach(function(li){
+    var c=COORDS[li.getAttribute("data-poi")];if(!c)return;
+    var b=li.querySelector(".body"),d=el("div","coord");
+    var co=el("bdi","ltr",c[0].toFixed(5)+", "+c[1].toFixed(5));d.appendChild(co);d.appendChild(document.createTextNode("  "));
+    var a=el("a",null,"فتح في خرائط قوقل");a.href=gmaps(c);a.target="_blank";a.rel="noopener";d.appendChild(a);
+    b.appendChild(d);
+  });
+}
+
+/* ---------------- GPX download ---------------- */
+/** Computes CRC-32 checksum for ZIP archive generation. */
+function crc32(b){var t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<b.length;i++)c2=t[(c2^b[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
+/** Builds a single-entry uncompressed ZIP byte array containing the GPX file. */
+function makeZip(name,text){
+  var enc=new TextEncoder(),d=enc.encode(text),nm=enc.encode(name),crc=crc32(d);
+  var L=30+nm.length,C=46+nm.length,out=new Uint8Array(L+d.length+C+22),v=new DataView(out.buffer);
+  var now=new Date(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  var o=0;
+  v.setUint32(o,0x04034b50,true);v.setUint16(o+4,20,true);v.setUint16(o+6,0x0800,true);v.setUint16(o+8,0,true);v.setUint16(o+10,tm,true);v.setUint16(o+12,dt,true);v.setUint32(o+14,crc,true);v.setUint32(o+18,d.length,true);v.setUint32(o+22,d.length,true);v.setUint16(o+26,nm.length,true);v.setUint16(o+28,0,true);
+  out.set(nm,o+30);out.set(d,L);
+  o=L+d.length;
+  v.setUint32(o,0x02014b50,true);v.setUint16(o+4,20,true);v.setUint16(o+6,20,true);v.setUint16(o+8,0x0800,true);v.setUint16(o+10,0,true);v.setUint16(o+12,tm,true);v.setUint16(o+14,dt,true);v.setUint32(o+16,crc,true);v.setUint32(o+20,d.length,true);v.setUint32(o+24,d.length,true);v.setUint16(o+28,nm.length,true);v.setUint32(o+42,0,true);
+  out.set(nm,o+46);
+  o+=C;
+  v.setUint32(o,0x06054b50,true);v.setUint16(o+8,1,true);v.setUint16(o+10,1,true);v.setUint32(o+12,C,true);v.setUint32(o+16,L+d.length,true);
+  return out;
+}
+/** Triggers a browser Blob download via an anchor element. */
+function plainDownload(blob,name){
+  try{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
+}
+/** Expands the raw GPX text box for manual copying. */
+function revealRaw(){
+  var r=document.getElementById("raw");r.hidden=false;r.open=true;
+  var b=document.getElementById("rawbox");b.value=GPX_TEXT;
+}
+/** Wires up download and copy actions for the GPX waypoint data. */
+function initGpx(){
+  var dl=document.getElementById("dl"),cp=document.getElementById("cp"),st=document.getElementById("gpx-state");
+  if(!GPX_TEXT){
+    dl.disabled=true;cp.disabled=true;
+    st.textContent="الملف قيد الإضافة وسيكون متاحاً للتنزيل هنا قريباً.";
+    return;
+  }
+  document.getElementById("rawbox").value=GPX_TEXT;
+  dl.addEventListener("click",function(){
+    var zip=new Blob([makeZip(GPX_NAME,GPX_TEXT)],{type:"application/zip"});
+    var dls=(window.claude&&window.claude.use)?window.claude.use("downloads"):Promise.resolve(null);
+    Promise.resolve(dls).then(function(d){
+      if(d){
+        return d.save({filename:"Rub_Al_Khali_12_POI.zip",data:zip}).then(function(){toast("تم حفظ الملف. فكّ الضغط ثم افتح ملف GPX.")});
+      }
+      if(plainDownload(new Blob([GPX_TEXT],{type:"application/gpx+xml"}),GPX_NAME)){toast("بدأ التنزيل");}
+      else{revealRaw()}
+    }).catch(function(e){
+      if(e&&e.code==="declined")return;
+      revealRaw();toast("تعذّر التنزيل المباشر. انسخ النص من الأسفل.");
+    });
+  });
+  cp.addEventListener("click",function(){
+    function fallback(){revealRaw();var b=document.getElementById("rawbox");b.focus();b.select();toast("حدّد النص وانسخه يدوياً")}
+    try{
+      var b=document.getElementById("rawbox");
+      var wasHidden=document.getElementById("raw").hidden;
+      document.getElementById("raw").hidden=false;
+      b.focus();b.select();
+      var ok=document.execCommand("copy");
+      document.getElementById("raw").hidden=wasHidden;
+      if(ok){toast("تم نسخ نص الملف");return}
+    }catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(GPX_TEXT).then(function(){toast("تم نسخ نص الملف")},fallback);
+    }else fallback();
+  });
+  document.getElementById("raw").hidden=false;
+}
+window.onload=function(){
+  initMap();
+};
+</script>
+</body>
+</html>
